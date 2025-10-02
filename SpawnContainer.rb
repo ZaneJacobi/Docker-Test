@@ -31,7 +31,7 @@ while processRunning
   sleep(1)
 end
 
-if !compileFailed {
+if !compileFailed
   system("sudo", "docker", "cp", "#{containerID}:/home/app/.", compileOutputDir)
   if File.exist?("#{compileOutputDir}/Build.sh")
     File.delete("#{compileOutputDir}/Build.sh")
@@ -74,8 +74,8 @@ if !compileFailed {
       end
     end
   end
-} else {
+else
   if containerID
     system("sudo", "docker", "rm", containerID)
   end
-}
+end
